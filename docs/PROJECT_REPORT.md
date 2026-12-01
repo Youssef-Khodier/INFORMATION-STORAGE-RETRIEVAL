@@ -198,7 +198,7 @@ uv run streamlit run app.py
 3. **Query & Retrieval Panel:**
    - Choose a **Query Mode** (`Auto`, `Term Search`, `Exact Phrase`, `Boolean (AND / AND NOT)`).
    - Type a query into **Enter Query** or click one of the four quick-fill Technology buttons (`machine learning`, `data science`, `machine learning AND data science`, `machine learning AND NOT data science`).
-   - Inspect matched Documents, starting Positions, inclusive token ranges, Query Vector Length (6 decimals), normalized Query Vector weights, cosine Similarity Scores, and final ranking.
+   - Inspect matched Documents, starting Positions, Query Vector Length (6 decimals), normalized Query Vector weights, cosine Similarity Scores, and final ranking.
 4. **Inspection Tabs & Export:**
    - Browse **Documents**, **Positional Index** (with live Term substring filtering), **Raw TF & Weighted TF**, **DF & IDF**, and **TF-IDF / Document Vector Lengths / Normalized TF-IDF**, or click **Download Report (Markdown)** to save `report.md`.
 
@@ -454,13 +454,13 @@ uv run ir-system --export-dir output/part_c_capture
 
 #### 1. Phrase query: "machine learning"
 
-| Matched document | Starting positions | Phrase token ranges |
-| --- | --- | --- |
-| d1 | 1 | 1-2 |
-| d2 | 1 | 1-2 |
-| d5 | 1, 9 | 1-2, 9-10 |
-| d7 | 4 | 4-5 |
-| d10 | 1, 5 | 1-2, 5-6 |
+| Matched document | Starting positions |
+| --- | --- |
+| d1 | 1 |
+| d2 | 1 |
+| d5 | 1, 9 |
+| d7 | 4 |
+| d10 | 1, 5 |
 
 Query vector length = `0.425721`
 
@@ -481,11 +481,11 @@ Ranking (highest similarity first): `d1 > d5 > d10 > d2 > d7`
 
 #### 2. Phrase query: "data science"
 
-| Matched document | Starting positions | Phrase token ranges |
-| --- | --- | --- |
-| d3 | 1 | 1-2 |
-| d5 | 6 | 6-7 |
-| d8 | 1 | 1-2 |
+| Matched document | Starting positions |
+| --- | --- |
+| d3 | 1 |
+| d5 | 6 |
+| d8 | 1 |
 
 Query vector length = `0.545341`
 
@@ -508,21 +508,21 @@ Ranking (highest similarity first): `d5 > d3 > d8`
 
 Clause `machine learning`:
 
-| Matched document | Starting positions | Phrase token ranges |
-| --- | --- | --- |
-| d1 | 1 | 1-2 |
-| d2 | 1 | 1-2 |
-| d5 | 1, 9 | 1-2, 9-10 |
-| d7 | 4 | 4-5 |
-| d10 | 1, 5 | 1-2, 5-6 |
+| Matched document | Starting positions |
+| --- | --- |
+| d1 | 1 |
+| d2 | 1 |
+| d5 | 1, 9 |
+| d7 | 4 |
+| d10 | 1, 5 |
 
 Clause AND `data science`:
 
-| Matched document | Starting positions | Phrase token ranges |
-| --- | --- | --- |
-| d3 | 1 | 1-2 |
-| d5 | 6 | 6-7 |
-| d8 | 1 | 1-2 |
+| Matched document | Starting positions |
+| --- | --- |
+| d3 | 1 |
+| d5 | 6 |
+| d8 | 1 |
 
 Query vector length = `0.691834`
 
@@ -545,21 +545,21 @@ Ranking (highest similarity first): `d5`
 
 Clause `machine learning`:
 
-| Matched document | Starting positions | Phrase token ranges |
-| --- | --- | --- |
-| d1 | 1 | 1-2 |
-| d2 | 1 | 1-2 |
-| d5 | 1, 9 | 1-2, 9-10 |
-| d7 | 4 | 4-5 |
-| d10 | 1, 5 | 1-2, 5-6 |
+| Matched document | Starting positions |
+| --- | --- |
+| d1 | 1 |
+| d2 | 1 |
+| d5 | 1, 9 |
+| d7 | 4 |
+| d10 | 1, 5 |
 
 Clause AND NOT `data science`:
 
-| Matched document | Starting positions | Phrase token ranges |
-| --- | --- | --- |
-| d3 | 1 | 1-2 |
-| d5 | 6 | 6-7 |
-| d8 | 1 | 1-2 |
+| Matched document | Starting positions |
+| --- | --- |
+| d3 | 1 |
+| d5 | 6 |
+| d8 | 1 |
 
 Query vector length = `0.425721`
 

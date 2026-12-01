@@ -43,7 +43,9 @@ def test_format_query_results_and_generate_markdown_report() -> None:
     assert "Weighted TF" in formatted_first
     assert "Query TF-IDF" in formatted_first
     assert "Normalized query weight" in formatted_first
-    assert "1-2" in formatted_first
+    assert "Matched document | Starting positions" in formatted_first
+    assert "Phrase token ranges" not in formatted_first
+    assert "1-2" not in formatted_first
     assert "1.0000" in formatted_first
     assert "Ranking (highest similarity first): d1 > d2" in formatted_first
 
@@ -70,6 +72,8 @@ def test_format_query_results_and_generate_markdown_report() -> None:
     # GFM table markers and precision checks
     assert "| Term | d1 | d2 | d3 |" in report
     assert "| --- | --- | --- | --- |" in report
+    assert "| Matched document | Starting positions |" in report
+    assert "Phrase token ranges" not in report
     assert f"Query vector length = `{results[0].query_length:.6f}`" in report
     assert "Ranking (highest similarity first): `d1 > d2`" in report
     assert "empty.txt" in report
