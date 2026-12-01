@@ -104,6 +104,13 @@ def test_query_modes_quick_fill_and_live_execution() -> None:
     markdown_text = "\n".join(el.value for el in at.markdown)
     assert "0.425721" in markdown_text
     assert "d1 > d5 > d10 > d2 > d7" in markdown_text
+    match_dfs = [
+        df.value
+        for df in at.dataframe
+        if list(df.value.columns) == ["Matched document", "Starting positions"]
+    ]
+    assert len(match_dfs) >= 1
+    assert all("Phrase token ranges" not in df.value.columns for df in at.dataframe)
 
     # 2. Click quick-fill button for "data science"
     at.button(key="quick_fill_1").click().run()

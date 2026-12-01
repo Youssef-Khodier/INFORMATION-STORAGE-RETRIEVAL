@@ -212,10 +212,10 @@ def query_heading_label(result: QueryResult) -> str:
 def clause_matches_table_data(
     clause_result: ClauseMatchResult,
 ) -> tuple[tuple[str, ...], list[tuple[str, ...]]]:
-    """Return headers and rows for a ClauseMatchResult's phrase match positions and ranges."""
-    headers = ("Matched document", "Starting positions", "Phrase token ranges")
+    """Return headers and rows for a ClauseMatchResult's phrase match positions."""
+    headers = ("Matched document", "Starting positions")
     rows = [
-        (match.doc_id, match.formatted_positions, match.formatted_ranges)
+        (match.doc_id, match.formatted_positions)
         for match in clause_result.matches
     ]
     return headers, rows
@@ -278,7 +278,7 @@ def query_similarity_table_data(
 
 
 def format_query_result(result: QueryResult) -> str:
-    """Format a single QueryResult with positions/ranges, 6-decimal length, and 4-decimal scores."""
+    """Format a single QueryResult with positions, 6-decimal length, and 4-decimal scores."""
     lines = [query_heading_label(result)]
     sections = clause_match_sections(result, backticks=False)
 
